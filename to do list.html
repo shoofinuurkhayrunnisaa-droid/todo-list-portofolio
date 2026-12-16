@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="to do list.css">
+    <title>~/dev/todo-list.sh</title>
+</head>
+<body>
+    <div class="terminal-window">
+        <!-- Bar atas ala Terminal / Code Editor -->
+        <div class="terminal-header">
+            <div class="window-dots">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+            </div>
+            <div class="terminal-title">bash — ~/workspace/todo-list.sh</div>
+            <div class="badge-it">DEV MODE</div>
+        </div>
+
+        <div class="todo-wrapper">
+            <h2><span class="prompt-symbol">&gt;_</span> My_ToDo_List()</h2>
+            <p class="subtitle">// Double-click task item to toggle [DONE] status</p>
+
+            <form id="todo-form" class="input-area">
+                <span class="input-prefix">$</span>
+                <input type="text" id="todo-entry-box" placeholder="git commit -m 'tulis tugas baru...'" autocomplete="off" />
+                <button type="submit" id="add-button" class="pretty-button">+ Push</button>
+            </form>
+
+            <ol id="todo-list"></ol>
+            <div id="status-message" class="status-msg"></div>
+
+            <div id="control-wrapper">
+                <button id="clear-completed-button" onclick="clearCompletedToDoItems()" class="pretty-button">Clear Done</button>
+                <button id="empty-button" onclick="emptyList()" class="pretty-button">rm -rf *</button>
+                <button id="save-button" onclick="saveList()" class="pretty-button">Save JSON</button>
+            </div>
+
+            <div class="terminal-footer">
+                <span>STATUS: <strong class="online">READY</strong></span>
+                <span id="task-counter">TASKS: 0</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="to do list.js"></script>
+</body>
+</html>

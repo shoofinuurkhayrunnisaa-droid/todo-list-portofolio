@@ -1,0 +1,262 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    /* Latar belakang cerah gradasi Sunset Pastel + pola kotak-kotak (Tech Grid) */
+    background-color: #fdf4ff;
+    background-image: 
+        linear-gradient(rgba(147, 51, 234, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(147, 51, 234, 0.08) 1px, transparent 1px),
+        linear-gradient(135deg, #fde68a 0%, #fbcfe8 48%, #c7d2fe 100%);
+    background-size: 28px 28px, 28px 28px, 100% 100%;
+    font-family: 'Consolas', 'Courier New', monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #1e293b;
+}
+
+.terminal-window {
+    width: 100%;
+    max-width: 680px;
+    /* Efek kaca cerah (Frosted Cream/Lavender) agar tidak putih polos */
+    background: rgba(255, 251, 235, 0.85);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 2px solid #1e293b;
+    border-radius: 16px;
+    overflow: hidden;
+    /* Bayangan tegas gaya Neo-Brutalism anak IT modern */
+    box-shadow: 8px 8px 0px #1e293b;
+}
+
+.terminal-header {
+    background: linear-gradient(90deg, #f472b6, #a855f7, #6366f1);
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid #1e293b;
+}
+
+.window-dots {
+    display: flex;
+    gap: 8px;
+}
+
+.dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    border: 1.5px solid #1e293b;
+    display: inline-block;
+}
+
+.dot.red { background-color: #ff5f56; }
+.dot.yellow { background-color: #ffbd2e; }
+.dot.green { background-color: #27c93f; }
+
+.terminal-title {
+    font-size: 13px;
+    font-weight: bold;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+}
+
+.badge-it {
+    font-size: 10.5px;
+    font-weight: bold;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: #fef08a;
+    color: #1e293b;
+    border: 1.5px solid #1e293b;
+}
+
+.todo-wrapper {
+    padding: 30px 35px;
+}
+
+.todo-wrapper h2 {
+    font-size: 26px;
+    font-weight: 800;
+    color: #7e22ce;
+    margin-bottom: 6px;
+}
+
+.prompt-symbol {
+    color: #ec4899;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #ffffff;
+    border: 2px solid #1e293b;
+    border-radius: 10px;
+    padding: 6px 8px 6px 14px;
+    margin-bottom: 20px;
+    box-shadow: 4px 4px 0px rgba(30, 41, 59, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input-area:focus-within {
+    border-color: #9333ea;
+    box-shadow: 4px 4px 0px #9333ea;
+}
+
+.input-prefix {
+    color: #ec4899;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.todo-wrapper input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    padding: 8px 4px;
+    outline: none;
+}
+
+.todo-wrapper input::placeholder {
+    color: #94a3b8;
+}
+
+.todo-wrapper ol {
+    margin: 18px 0;
+    padding-left: 24px;
+}
+
+.todo-wrapper ol li {
+    margin: 11px 0;
+    padding: 11px 14px;
+    background: #fef3c7;
+    border: 1.5px solid #1e293b;
+    border-left: 6px solid #f59e0b;
+    border-radius: 8px;
+    font-size: 14.5px;
+    font-weight: 600;
+    color: #1e293b;
+    user-select: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Warna-warni pastel cerah bergantian tiap baris tugas */
+.todo-wrapper ol li:nth-child(3n+2) {
+    background: #fce7f3;
+    border-left-color: #ec4899;
+}
+
+.todo-wrapper ol li:nth-child(3n+3) {
+    background: #dcfce7;
+    border-left-color: #10b981;
+}
+
+.todo-wrapper ol li:hover {
+    transform: translateX(5px);
+    box-shadow: 3px 3px 0px #1e293b;
+}
+
+.todo-wrapper .completed {
+    text-decoration: line-through;
+    color: #64748b !important;
+    background: #e2e8f0 !important;
+    border-left-color: #94a3b8 !important;
+    opacity: 0.75;
+}
+
+.pretty-button {
+    padding: 9px 18px;
+    border-radius: 8px;
+    border: 2px solid #1e293b;
+    color: #1e293b;
+    font-family: inherit;
+    font-weight: 700;
+    font-size: 12.5px;
+    cursor: pointer;
+    box-shadow: 3px 3px 0px #1e293b;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.pretty-button:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0px #1e293b;
+}
+
+.pretty-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px #1e293b;
+}
+
+#add-button {
+    background: #a855f7;
+    color: #ffffff;
+}
+
+#control-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 2px dashed rgba(30, 41, 59, 0.2);
+}
+
+#control-wrapper .pretty-button {
+    flex: 1;
+    min-width: 135px;
+}
+
+#clear-completed-button {
+    background: #fde047;
+}
+
+#empty-button {
+    background: #fb7185;
+    color: #ffffff;
+}
+
+#save-button {
+    background: #34d399;
+}
+
+.status-msg {
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    min-height: 18px;
+    margin-top: 6px;
+}
+
+.terminal-footer {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1.5px solid rgba(30, 41, 59, 0.15);
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: bold;
+    color: #475569;
+}
+
+.online {
+    color: #059669;
+}
